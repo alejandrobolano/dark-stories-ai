@@ -16,7 +16,7 @@ const _playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Dark Stories - AI Live',
   description: 'A cinematic real-time multiplayer mystery game powered by AI. Solve dark stories together.',
-  generator: 'v0.app',
+  generator: 'dark-stories-ai.app',
   icons: {
     icon: [
       {

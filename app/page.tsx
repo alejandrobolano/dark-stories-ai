@@ -20,7 +20,6 @@ export default function DarkStoriesApp() {
 
   const publishRef = useRef<((msg: MQTTMessage) => void) | null>(null)
 
-  // Handle URL params for room joining
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
@@ -35,18 +34,14 @@ export default function DarkStoriesApp() {
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Central MQTT message handler — stable reference via store functions
   const handleMQTTMessage = useCallback((message: MQTTMessage) => {
     if (message.type === 'room-state' && message.payload) {
-      // Host should not overwrite its own state from MQTT
       if (isHost()) return
       syncRoomState(message.payload)
     } else if (message.type === 'chat-message' && message.payload) {
       const state = useGameStore.getState()
-      // Skip messages already added locally (own messages)
       if (message.payload.playerId === state.playerId) return
       state.receiveMessage(message.payload)
-      // Host received a spectator message — broadcast updated room to everyone
       if (isHost()) {
         setTimeout(() => useGameStore.getState().publishRoomUpdate?.(), 30)
       }
@@ -65,18 +60,15 @@ export default function DarkStoriesApp() {
     }
   }, [isHost, syncRoomState, addSpectatorToRoom])
 
-  // Called every time MQTT establishes a connection — spectators use this to announce
   const handleMQTTConnect = useCallback(() => {
     if (isHost()) return
     const state = useGameStore.getState()
     const myPlayer = state.room?.players.find(p => p.id === state.playerId)
     if (!myPlayer) return
-    console.log('📢 Spectator announcing presence:', myPlayer.name)
     publishRef.current?.({ type: 'player-joined', payload: myPlayer })
     publishRef.current?.({ type: 'request-state', payload: { timestamp: Date.now() } })
   }, [isHost])
 
-  // Single MQTT connection — persists across screen changes
   const { publish } = useMQTTSync({
     roomId: room?.id || null,
     onMessage: handleMQTTMessage,
@@ -85,19 +77,16 @@ export default function DarkStoriesApp() {
     isHost: isHost(),
   })
 
-  // Keep publishRef always up to date
   useEffect(() => {
     publishRef.current = publish
   }, [publish])
 
-  // Register mqttPublish for ALL clients so anyone can send chat messages directly
   useEffect(() => {
     if (!room) return
     setMqttPublish(publish)
     return () => setMqttPublish(null)
   }, [publish, room?.id, setMqttPublish]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Register publishRoomUpdate in store so all actions can publish — HOST ONLY
   useEffect(() => {
     if (!room || !isHost()) return
     setPublishRoomUpdate(() => {

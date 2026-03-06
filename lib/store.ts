@@ -9,25 +9,19 @@ import {
   generateRoomId, generatePlayerId, calculateScore, calculateElo
 } from './domain'
 import { fallbackStories } from './fallback-stories'
-import type { Locale } from './i18n'
+import { t, type Locale } from './i18n'
 
 interface GameState {
-  // Player identity
   playerId: string
   playerName: string
-  // Room state
   room: Room | null
-  // UI state
   screen: 'landing' | 'lobby' | 'game'
   isGeneratingStory: boolean
   revealTriggered: boolean
   showSolution: boolean
-  // i18n
   locale: Locale
-  // Sharing
   joinRoomCode: string | null
 
-  // Actions
   setPlayerName: (name: string) => void
   createRoom: (config: {
     category: Category
@@ -75,7 +69,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   isGeneratingStory: false,
   revealTriggered: false,
   showSolution: false,
-  locale: 'en' as Locale,
+  locale: 'es' as Locale,
   joinRoomCode: null,
   publishRoomUpdate: null,
   mqttPublish: null,
@@ -112,14 +106,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       maxClues: 3,
       chat: [],
       createdAt: Date.now(),
-      locale: currentLocale, // Guardar idioma del host
+      locale: currentLocale,
     }
     set({ playerId: pid, room, screen: 'lobby' })
   },
 
   joinRoom: (roomId) => {
     const room = get().room
-    if (!room || room.id !== roomId) return
+    if (room?.id !== roomId) return
     const pid = generatePlayerId()
     const player: Player = {
       id: pid,
@@ -152,7 +146,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   startGame: () => {
     const room = get().room
-    if (!room || !room.story) return
+    if (!room?.story) return
     set({
       room: {
         ...room,
@@ -163,13 +157,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       revealTriggered: false,
       showSolution: false,
     })
-    // Read publishRoomUpdate AFTER set() so it always picks up the latest reference
     get().publishRoomUpdate?.()
   },
 
   tick: () => {
     const room = get().room
-    if (!room || room.phase !== 'playing') return
+    if (room?.phase !== 'playing') return
     const next = room.timerRemaining - 1
     if (next <= 0) {
       set({
@@ -196,9 +189,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       type: text.startsWith('!guess') ? 'guess' : 'message',
     }
     set({ room: { ...room, chat: [...room.chat, msg] } })
-    // Publish dedicated chat-message for real-time delivery to all clients
     get().mqttPublish?.({ type: 'chat-message', payload: msg })
-    // Host also broadcasts full room-state so latecomers stay in sync
     if (get().isHost()) get().publishRoomUpdate?.()
   },
 
@@ -214,14 +205,18 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   requestClue: () => {
     const room = get().room
-    if (!room || !room.story || room.cluesRevealed >= room.maxClues) return room?.cluesRevealed ?? 0
+    if (!room?.story || room.cluesRevealed >= room.maxClues) return room?.cluesRevealed ?? 0
     const newCount = room.cluesRevealed + 1
-    const keyword = room.story.valid_clue_keywords[newCount - 1] || 'unknown'
+    const locale = get().locale
+    const keywordList = locale === 'es' && room.story.valid_clue_keywords_es?.length
+      ? room.story.valid_clue_keywords_es
+      : room.story.valid_clue_keywords
+    const keyword = keywordList[newCount - 1] || 'unknown'
     const sysMsg: ChatMessage = {
       id: `sys_${Date.now()}`,
       playerId: 'system',
       playerName: 'System',
-      text: `Clue #${newCount}: The keyword "${keyword}" is relevant to the solution.`,
+      text: `${t('game.clueKeyword', locale)} #${newCount}: ${t('game.keywordRelevant', locale, { keyword })}`,
       timestamp: Date.now(),
       type: 'system',
     }
@@ -327,50 +322,34 @@ export const useGameStore = create<GameState>((set, get) => ({
     const currentRoom = get().room
     const currentPlayerId = get().playerId
     
-    console.log('🔄 Syncing room state:', {
-      incomingPhase: room.phase,
-      hasStory: !!room.story,
-      currentPhase: currentRoom?.phase,
-      playersCount: room.players.length,
-      locale: room.locale
-    })
-    
-    // Only sync if this is the same room
     if (currentRoom?.id === room.id) {
-      // Preserve host-only solution visibility
       const isHost = get().isHost()
       if (!isHost && room.solutionRevealed) {
         delete room.solutionRevealed
       }
       
-      // Merge our player info if we're a spectator
       const myPlayer = room.players.find(p => p.id === currentPlayerId)
       if (!myPlayer) {
-        // Add ourselves to the player list if not present
         const ourPlayer = currentRoom.players.find(p => p.id === currentPlayerId)
         if (ourPlayer) {
           room.players = [...room.players, ourPlayer]
         }
       }
       
-      // Update screen based on game phase
       let newScreen = get().screen
       if (room.phase === 'playing' && (newScreen === 'lobby' || newScreen === 'landing')) {
         newScreen = 'game'
       } else if ((room.phase === 'revealing' || room.phase === 'ended') && newScreen !== 'game') {
-        newScreen = 'game' // page.tsx will render RevealScreen when phase is revealing/ended
+        newScreen = 'game'
       } else if (room.phase === 'lobby' && newScreen === 'game') {
         newScreen = 'lobby'
       }
 
-      // Sync revealTriggered so spectators transition to reveal screen
       const newRevealTriggered = room.phase === 'revealing' || room.phase === 'ended'
 
-      // Aplicar locale del host si no somos el host
       const updates: any = { room, screen: newScreen, revealTriggered: newRevealTriggered }
       if (!isHost && room.locale && room.locale !== get().locale) {
         updates.locale = room.locale as Locale
-        console.log('🌍 Applying host locale:', room.locale)
       }
 
       set(updates)
@@ -391,7 +370,6 @@ export const useGameStore = create<GameState>((set, get) => ({
   receiveMessage: (msg: ChatMessage) => {
     const room = get().room
     if (!room) return
-    // Dedup — ignore if already present
     if (room.chat.find(m => m.id === msg.id)) return
     set({ room: { ...room, chat: [...room.chat, msg] } })
   },
@@ -399,7 +377,6 @@ export const useGameStore = create<GameState>((set, get) => ({
   addSpectatorToRoom: (player: Player) => {
     const room = get().room
     if (!room) return
-    // Avoid duplicates
     const alreadyIn = room.players.find(p => p.id === player.id)
     if (alreadyIn) return
     const updatedRoom = { ...room, players: [...room.players, player] }
@@ -423,7 +400,6 @@ export const useGameStore = create<GameState>((set, get) => ({
       joinedAt: Date.now(),
     }
     
-    // Create minimal room state that will be replaced by MQTT sync
     const room: Room = {
       id: code,
       hostId: '', // Will be updated from MQTT

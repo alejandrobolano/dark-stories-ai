@@ -12,7 +12,8 @@ const storySchema = z.object({
   backstory_es: z.string().nullable().describe('Spanish translation of the backstory'),
   solution_es: z.string().nullable().describe('Spanish translation of the solution'),
   difficulty: z.string().describe('The difficulty level'),
-  valid_clue_keywords: z.array(z.string()).describe('5 keywords relevant to the solution'),
+  valid_clue_keywords: z.array(z.string()).describe('5 keywords relevant to the solution (in English)').length(5),
+  valid_clue_keywords_es: z.array(z.string()).describe('Spanish translations of the 5 clue keywords').length(5),
   image_prompt: z.string().describe('A prompt for generating a black and white noir sketch'),
 })
 
@@ -33,8 +34,11 @@ The story should be in the "${category}" category with "${difficulty}" difficult
 
 Rules:
 - The backstory should be 2-4 sentences, mysterious and intriguing
+- The backstory MUST contain a situation that appears paradoxical, impossible, or illogical at first
+- The backstory must not reveal the key mechanism of the mystery
 - The solution should be a complete explanation that is surprising but logical
-- Provide exactly 5 clue keywords that relate to the solution
+- The puzzle should require lateral thinking and yes/no questioning to discover the hidden explanation
+- Provide exactly 5 clue keywords in English (valid_clue_keywords) and their Spanish translations (valid_clue_keywords_es)
 - The image_prompt should describe a noir-style black and white sketch scene
 - Make the puzzle clever, not gruesome
 - The backstory should seem impossible or strange at first

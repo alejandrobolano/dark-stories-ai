@@ -8,6 +8,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre tenia hipo. Pidio agua para curarlo, pero el cantinero se dio cuenta de que un buen susto funcionaria mas rapido. Saco el arma para asustarlo, curandole el hipo. El hombre le agradecio y se fue.",
     difficulty: "easy",
     valid_clue_keywords: ["hiccups", "scare", "water", "cure", "fright"],
+    valid_clue_keywords_es: ["hipo", "susto", "agua", "cura", "miedo"],
     image_prompt: "black and white sketch, a man at a bar counter with a startled expression, bartender holding something behind the counter, noir atmosphere, minimal lines"
   },
   {
@@ -17,6 +18,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Estan jugando Monopoly. La mujer cayo en la propiedad del hotel pero no podia pagar, asi que en el juego quedo en bancarrota. Pero en el contexto general de la partida, ella en realidad estaba ganando y el dueno estaba concediendo.",
     difficulty: "easy",
     valid_clue_keywords: ["monopoly", "game", "board", "dice", "property"],
+    valid_clue_keywords_es: ["monopoly", "juego", "tablero", "dados", "propiedad"],
     image_prompt: "black and white sketch, hands pushing a small car piece on a board game, hotel piece visible, minimal noir style"
   },
   {
@@ -26,6 +28,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre estaba haciendo paracaidismo y su paracaidas no se abrio. El paquete sin abrir es su mochila de paracaidas. Cayo a su muerte en el campo vacio.",
     difficulty: "easy",
     valid_clue_keywords: ["parachute", "skydiving", "fall", "sky", "jump"],
+    valid_clue_keywords_es: ["paracaidas", "paracaidismo", "caida", "cielo", "salto"],
     image_prompt: "black and white sketch, aerial view of a lone figure in an empty field, a package beside them, dramatic perspective, noir atmosphere"
   },
   {
@@ -35,6 +38,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre es muy bajo de estatura. Solo puede alcanzar el boton del piso 20. En dias lluviosos, tiene un paraguas que usa para presionar el boton del piso 30.",
     difficulty: "medium",
     valid_clue_keywords: ["short", "height", "reach", "button", "umbrella"],
+    valid_clue_keywords_es: ["bajo", "altura", "alcanzar", "boton", "paraguas"],
     image_prompt: "black and white sketch, interior of an elevator with buttons, a short figure reaching up, minimal noir style"
   },
   {
@@ -44,6 +48,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "La bebida fue envenenada con cubos de hielo de accion lenta. La hermana que bebio rapido termino antes de que el hielo se derritiera. La otra hermana bebio lentamente, y el veneno se disolvio del hielo derretido en su bebida.",
     difficulty: "medium",
     valid_clue_keywords: ["ice", "poison", "slow", "melt", "dissolve", "cubes"],
+    valid_clue_keywords_es: ["hielo", "veneno", "lento", "derretir", "disolver", "cubos"],
     image_prompt: "black and white sketch, two glasses on a kitchen counter, ice cubes in one, shadowy atmosphere, noir style"
   },
   {
@@ -53,6 +58,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre es el guardian del faro. Al apagar la luz, los barcos no podian ver las rocas peligrosas. Un barco choco como resultado, matando a muchas personas. Abrumado por la culpa de su error fatal, se quito la vida.",
     difficulty: "medium",
     valid_clue_keywords: ["keeper", "light", "rocks", "ship", "warning", "guilt"],
+    valid_clue_keywords_es: ["guardian", "luz", "rocas", "barco", "advertencia", "culpa"],
     image_prompt: "black and white sketch, a dark lighthouse overlooking rocky shores, a shipwreck in the distance, dramatic noir composition"
   },
   {
@@ -62,6 +68,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "La mujer era una equilibrista ciega en un circo. Usaba la musica para saber cuando seguir caminando y cuando habia llegado al final. Cuando la musica se detuvo prematuramente, penso que habia llegado a la plataforma y dio un paso al vacio.",
     difficulty: "hard",
     valid_clue_keywords: ["blind", "tightrope", "circus", "balance", "walk", "rope"],
+    valid_clue_keywords_es: ["ciega", "cuerda floja", "circo", "equilibrio", "caminar", "soga"],
     image_prompt: "black and white sketch, a figure on a thin rope high above, spotlight cutting through darkness, minimal circus atmosphere"
   },
   {
@@ -71,6 +78,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre estaba en un avion o globo aerostatico que perdia altitud. Todos sacaron pajitas para ver quien tendria que saltar para salvar al resto. El hombre perdio y le dieron una mochila como falso paracaidas. Salto a su muerte.",
     difficulty: "hard",
     valid_clue_keywords: ["backpack", "parachute", "plane", "jump", "lots", "balloon"],
+    valid_clue_keywords_es: ["mochila", "paracaidas", "avion", "saltar", "sorteo", "globo"],
     image_prompt: "black and white sketch, a lone figure face down in vast desert sand, a backpack beside them, stark noir composition"
   },
   {
@@ -80,6 +88,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Es la cabina de un avion. El avion se estrello en el bosque, matando a todos a bordo. La puerta de la cabina estaba sellada como lo estan las puertas de las cabinas de los aviones.",
     difficulty: "medium",
     valid_clue_keywords: ["airplane", "plane", "crash", "flight", "cabin"],
+    valid_clue_keywords_es: ["avion", "aeronave", "accidente", "vuelo", "cabina"],
     image_prompt: "black and white sketch, wreckage in a dark forest, broken metal amongst trees, noir atmosphere"
   },
   {
@@ -89,6 +98,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Hace anos, la mujer quedo varada en una isla desierta con otros sobrevivientes despues de un naufragio. Se morian de hambre. Otro sobreviviente le dijo que la carne que cocinaba era de albatros. Anos despues, al probar sopa de albatros real por primera vez, se dio cuenta de que la carne que comio en la isla no era albatros, era carne humana de otros sobrevivientes fallecidos.",
     difficulty: "hard",
     valid_clue_keywords: ["island", "shipwreck", "stranded", "meat", "human", "survivor", "taste"],
+    valid_clue_keywords_es: ["isla", "naufragio", "varado", "carne", "humano", "sobreviviente", "sabor"],
     image_prompt: "black and white sketch, a woman sitting alone at a restaurant table, a bowl of soup before her, expression of horror, noir shadows"
   },
   {
@@ -98,6 +108,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El caballo del hombre se llama Viernes.",
     difficulty: "easy",
     valid_clue_keywords: ["horse", "name", "Friday", "animal", "ride"],
+    valid_clue_keywords_es: ["caballo", "nombre", "Viernes", "animal", "montar"],
     image_prompt: "black and white sketch, a man on horseback entering a small western town, dust in the air, noir western style"
   },
   {
@@ -107,6 +118,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Un helicoptero de bomberos recogio agua de un lago para combatir un incendio forestal cercano. El nadador fue recogido accidentalmente con el agua y arrojado sobre el parque.",
     difficulty: "hard",
     valid_clue_keywords: ["helicopter", "fire", "water", "scoop", "lake", "dump"],
+    valid_clue_keywords_es: ["helicoptero", "incendio", "agua", "recoger", "lago", "arrojar"],
     image_prompt: "black and white sketch, a figure in swimming gear lying in a dry park, trees around, surreal noir atmosphere"
   },
   {
@@ -116,6 +128,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Eran parte de un muneco de nieve que se derrritio. El carbon era para los ojos y botones, la zanahoria era la nariz, y la bufanda estaba alrededor del cuello.",
     difficulty: "easy",
     valid_clue_keywords: ["snowman", "melt", "snow", "winter", "sun"],
+    valid_clue_keywords_es: ["muneco de nieve", "derretir", "nieve", "invierno", "sol"],
     image_prompt: "black and white sketch, scattered items on grass — coal pieces, a carrot, a scarf, puddle of water, minimal style"
   },
   {
@@ -125,6 +138,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre esta en el corredor de la muerte y la habitación es la camara de ejecucion. Fue traido por los guardias y la puerta cerrada asegura que no pueda escapar.",
     difficulty: "medium",
     valid_clue_keywords: ["execution", "prison", "death row", "chamber", "condemned"],
+    valid_clue_keywords_es: ["ejecucion", "prision", "corredor de la muerte", "camara", "condenado"],
     image_prompt: "black and white sketch, a stark empty room with a single chair, harsh overhead light, cold institutional walls, noir"
   },
   {
@@ -134,6 +148,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El esposo de la mujer le habia dicho que iba a un viaje de pesca. Pero la cancion en la radio era una dedicatoria de su esposo a otra mujer, probando que estaba vivo y en la ciudad. La mujer ya lo habia reportado como desaparecido. La investigacion policial revelo que el esposo habia asesinado a la pareja anterior de la otra mujer.",
     difficulty: "nightmare",
     valid_clue_keywords: ["radio", "dedication", "husband", "alibi", "affair", "trip"],
+    valid_clue_keywords_es: ["radio", "dedicatoria", "esposo", "coartada", "aventura", "viaje"],
     image_prompt: "black and white sketch, a woman clutching a phone, radio on a table, dramatic shadows, noir mystery"
   },
   {
@@ -143,6 +158,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre jugaba a la ruleta rusa por correo. El y otros se enviaban camaras cargadas o vacias por correo. Cuando llego su turno y el arma se disparo, murio en su escritorio con los sobres de los otros jugadores aun sellados.",
     difficulty: "nightmare",
     valid_clue_keywords: ["russian roulette", "mail", "letters", "game", "chamber", "sealed"],
+    valid_clue_keywords_es: ["ruleta rusa", "correo", "cartas", "juego", "camara", "sellado"],
     image_prompt: "black and white sketch, a desk with scattered sealed envelopes, a gun, dramatic overhead light, film noir"
   },
   {
@@ -152,6 +168,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Estan jugando ajedrez. Un hombre hizo una jugada brillante que garantizaria su victoria. El jugador perdedor, en un ataque de frustracion, golpeo a su oponente. El 'nada entre ellos' es enganoso: habia un tablero de ajedrez.",
     difficulty: "medium",
     valid_clue_keywords: ["chess", "game", "move", "frustration", "board", "competition"],
+    valid_clue_keywords_es: ["ajedrez", "juego", "jugada", "frustracion", "tablero", "competencia"],
     image_prompt: "black and white sketch, two men facing each other across a chess board, one with clenched fist, dramatic shadows"
   },
   {
@@ -161,6 +178,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "El hombre esta jugando beisbol. Bateo la pelota, paso por primera, segunda y tercera base (tres giros a la izquierda), y regreso al home donde el receptor y el arbitro (dos hombres enmascarados) lo esperaban.",
     difficulty: "easy",
     valid_clue_keywords: ["baseball", "bases", "home plate", "catcher", "umpire"],
+    valid_clue_keywords_es: ["beisbol", "bases", "home", "receptor", "arbitro"],
     image_prompt: "black and white sketch, a baseball diamond viewed from above, a runner approaching home plate, noir sports illustration"
   },
   {
@@ -170,6 +188,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "La mujer es fotografa. Le 'disparo' a su esposo con una camara, lo 'sostuvo bajo el agua' para revelar la pelicula en un bano quimico de cuarto oscuro, y 'colgo' la foto para secarla.",
     difficulty: "medium",
     valid_clue_keywords: ["photograph", "camera", "film", "darkroom", "develop", "picture"],
+    valid_clue_keywords_es: ["fotografia", "camara", "pelicula", "cuarto oscuro", "revelar", "imagen"],
     image_prompt: "black and white sketch, a darkroom with hanging photographs, trays of developing fluid, red safe light, noir"
   },
   {
@@ -179,6 +198,7 @@ export const fallbackStories: StoryData[] = [
     solution_es: "Enciende el interruptor 1 durante 10 minutos, luego apagalo. Enciende el interruptor 2. Entra a la habitación: si la bombilla esta encendida, es el interruptor 2. Si esta apagada pero caliente, es el interruptor 1. Si esta apagada y fria, es el interruptor 3.",
     difficulty: "medium",
     valid_clue_keywords: ["heat", "warm", "temperature", "touch", "time", "feel"],
+    valid_clue_keywords_es: ["calor", "tibio", "temperatura", "tocar", "tiempo", "sentir"],
     image_prompt: "black and white sketch, three light switches on a wall, a closed door in the distance, dramatic shadows, noir"
   },
 ]
