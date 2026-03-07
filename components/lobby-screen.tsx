@@ -48,7 +48,6 @@ export function LobbyScreen() {
 
   const shareRoom = useCallback(async () => {
     if (!room) return
-    // Incluir locale en el enlace para que espectadores vean el juego en el idioma del host
     const url = `${window.location.origin}?room=${room.id}&locale=${room.locale || locale}`
 
     if (navigator.share) {
@@ -58,9 +57,7 @@ export function LobbyScreen() {
           text: t('share.text', locale),
           url,
         })
-      } catch {
-        // User cancelled share
-      }
+      } catch {}
     } else {
       await navigator.clipboard.writeText(url)
       setLinkCopied(true)
@@ -84,8 +81,20 @@ export function LobbyScreen() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-8">
-      <div className="animate-fade-up flex w-full max-w-xl flex-col gap-8">
+    <div className="relative flex min-h-screen flex-col items-center justify-center px-4 py-8 overflow-hidden">
+      {room.story?.image_url && (
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage: `url(${room.story.image_url})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            mixBlendMode: 'screen',
+            opacity: 0.18,
+          }}
+        />
+      )}
+      <div className="animate-fade-up relative z-10 flex w-full max-w-xl flex-col gap-8">
         {/* Header */}
         <div className="flex flex-col items-center gap-2">
           <h2
@@ -100,7 +109,6 @@ export function LobbyScreen() {
           </p>
         </div>
 
-        {/* Share button */}
         <div className="flex justify-center">
           <button
             onClick={shareRoom}
@@ -115,7 +123,6 @@ export function LobbyScreen() {
 
         <div className="h-px w-full bg-border" />
 
-        {/* Players */}
         <div className="flex flex-col gap-3">
           <label className="text-xs tracking-[0.2em] uppercase text-muted-foreground">
             {t('lobby.players', locale)} ({room.players.length})
@@ -143,7 +150,6 @@ export function LobbyScreen() {
           </div>
         </div>
 
-        {/* Story Status */}
         {storyText && (
           <div className="flex flex-col gap-3">
             <label className="text-xs tracking-[0.2em] uppercase text-muted-foreground">
@@ -157,15 +163,42 @@ export function LobbyScreen() {
                 {storyText.substring(0, 100)}...
               </p>
             </div>
+            {hostPlayer && (
+              <button
+                onClick={generateStory}
+                disabled={isGeneratingStory}
+                className={cn(
+                  'w-full rounded-lg border px-6 py-3 text-sm tracking-wide uppercase transition-all',
+                  isGeneratingStory
+                    ? 'cursor-wait border-border text-muted-foreground'
+                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                )}
+              >
+                {isGeneratingStory ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <LoadingDots />
+                    {t('lobby.generatingStory', locale)}
+                  </span>
+                ) : (
+                  t('lobby.generateNewStory', locale)
+                )}
+              </button>
+            )}
           </div>
         )}
 
         <div className="h-px w-full bg-border" />
 
-        {/* Actions */}
         {hostPlayer ? (
           <div className="flex flex-col gap-3">
-            {!room.story ? (
+            {room.story ? (
+              <button
+                onClick={startGame}
+                className="w-full rounded-lg bg-foreground px-6 py-3 text-sm tracking-wide uppercase text-background transition-all hover:bg-foreground/90"
+              >
+                {t('lobby.beginSession', locale)}
+              </button>
+            ) : (
               <button
                 onClick={generateStory}
                 disabled={isGeneratingStory}
@@ -184,13 +217,6 @@ export function LobbyScreen() {
                 ) : (
                   t('lobby.generateStory', locale)
                 )}
-              </button>
-            ) : (
-              <button
-                onClick={startGame}
-                className="w-full rounded-lg bg-foreground px-6 py-3 text-sm tracking-wide uppercase text-background transition-all hover:bg-foreground/90"
-              >
-                {t('lobby.beginSession', locale)}
               </button>
             )}
             <button

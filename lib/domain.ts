@@ -1,5 +1,3 @@
-// Domain types for Dark Stories - AI Live
-
 export type Category = 'psychological' | 'crime' | 'paranormal' | 'absurd' | 'realistic'
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'nightmare'
 export type Role = 'host' | 'player' | 'spectator'
@@ -11,7 +9,9 @@ export interface StoryData {
   solution: string
   difficulty: string
   valid_clue_keywords: string[]
+  valid_clue_keywords_es?: string[]
   image_prompt: string
+  image_url?: string
   backstory_es?: string
   solution_es?: string
 }
@@ -53,8 +53,8 @@ export interface Room {
   maxClues: number
   chat: ChatMessage[]
   createdAt: number
-  locale?: string // Locale del host para que espectadores vean el juego en el idioma original
-  solutionRevealed?: boolean // True when host reveals solution to themselves
+  locale?: string
+  solutionRevealed?: boolean
 }
 
 export interface RoomConfig {

@@ -12,16 +12,43 @@ import { useSoundEngine } from '@/hooks/use-sound-engine'
 export function GameScreen() {
   const {
     room, isHost, tick, requestClue, triggerReveal,
-    revealTriggered, addSystemMessage, locale,
+    revealTriggered, addSystemMessage, locale, setStory,
   } = useGameStore()
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const soundEngine = useSoundEngine()
-  const [soundEnabled, setSoundEnabled] = useState(false)
+  const [soundEnabled, setSoundEnabled] = useState(true)
   const [heartbeatStarted, setHeartbeatStarted] = useState(false)
   const [parallaxOffset, setParallaxOffset] = useState({ x: 0, y: 0 })
   const [linkCopied, setLinkCopied] = useState(false)
 
-  // Timer tick SOLO HOST
+  useEffect(() => {
+    if (room?.phase !== 'playing') return
+    soundEngine.setEnabled(true)
+    soundEngine.startAmbient()
+    return () => {
+      soundEngine.setEnabled(false)
+    }
+  }, [room?.phase]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (room?.phase !== 'playing') return;
+    if (!isHost()) return;
+    if (!room.story || room.story.image_url) return;
+    const prompt = room.story.image_prompt
+    fetch('/api/generate-image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt }),
+    })
+      .then((r) => r.json())
+      .then((img) => {
+        if (img.url && room.story) {
+          setStory({ ...room.story, image_url: img.url })
+        }
+      })
+      .catch(() => { /* decorative, ignore */ })
+  }, [room?.phase]) // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (room?.phase === 'playing' && !revealTriggered && isHost()) {
       timerRef.current = setInterval(() => {
@@ -33,18 +60,6 @@ export function GameScreen() {
     }
   }, [room?.phase, revealTriggered, tick, isHost])
 
-  // Sound effects
-  useEffect(() => {
-    if (soundEnabled && room?.phase === 'playing') {
-      soundEngine.setEnabled(true)
-      soundEngine.startAmbient()
-    }
-    return () => {
-      soundEngine.setEnabled(false)
-    }
-  }, [soundEnabled, room?.phase]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Heartbeat at 30 seconds
   useEffect(() => {
     if (room && room.phase === 'playing' && room.timerRemaining <= 30 && !heartbeatStarted) {
       setHeartbeatStarted(true)
@@ -58,7 +73,6 @@ export function GameScreen() {
     }
   }, [room?.timerRemaining, room?.phase, heartbeatStarted, soundEnabled]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Glitch sound on reveal
   useEffect(() => {
     if (revealTriggered && soundEnabled) {
       soundEngine.stopHeartbeat()
@@ -66,7 +80,6 @@ export function GameScreen() {
     }
   }, [revealTriggered]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Parallax mouse tracking
   useEffect(() => {
     const handleMouse = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 10
@@ -105,9 +118,7 @@ export function GameScreen() {
           text: t('share.text', locale),
           url,
         })
-      } catch {
-        // cancelled
-      }
+      } catch {}
     } else {
       await navigator.clipboard.writeText(url)
       setLinkCopied(true)
@@ -115,7 +126,7 @@ export function GameScreen() {
     }
   }, [room, locale])
 
-  if (!room || !room.story) return null
+  if (!room?.story) return null
 
   const isUrgent = room.timerRemaining <= 30
   const hostMode = isHost()
@@ -137,7 +148,18 @@ export function GameScreen() {
         isUrgent && 'animate-pulse-red'
       )}
     >
-      {/* Vignette overlay for urgency */}
+      {room.story.image_url && (
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage: `url(${room.story.image_url})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            mixBlendMode: 'screen',
+            opacity: 0.12,
+          }}
+        />
+      )}
       {isUrgent && (
         <div
           className="animate-vignette pointer-events-none fixed inset-0 z-40"
@@ -146,8 +168,6 @@ export function GameScreen() {
           }}
         />
       )}
-
-      {/* Sound toggle */}
       <button
         onClick={toggleSound}
         className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs tracking-[0.15em] uppercase text-muted-foreground transition-all hover:text-foreground"
@@ -156,9 +176,7 @@ export function GameScreen() {
         {t('game.sound', locale)}
       </button>
 
-      {/* Main layout */}
       <div className="flex flex-1 flex-col lg:flex-row">
-        {/* Left: Story + Timer */}
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 lg:px-8">
           <div
             className="flex w-full max-w-xl flex-col items-center gap-8"
@@ -167,14 +185,12 @@ export function GameScreen() {
               transition: 'transform 0.3s ease-out',
             }}
           >
-            {/* Timer */}
             <CircularTimer
               remaining={room.timerRemaining}
               total={room.timerDuration}
               isUrgent={isUrgent}
             />
 
-            {/* Story Card */}
             <div
               className="animate-fade-up w-full rounded-xl border border-border bg-surface p-6 md:p-8"
               style={{
@@ -192,7 +208,6 @@ export function GameScreen() {
               </p>
             </div>
 
-            {/* Clues indicator */}
             <div className="flex items-center gap-4">
               <div className="flex gap-2">
                 {Array.from({ length: room.maxClues }).map((_, i) => (
@@ -212,9 +227,7 @@ export function GameScreen() {
               </span>
             </div>
 
-            {/* Host controls */}
             <div className="flex flex-col gap-3">
-              {/* Host-only solution panel */}
               <HostSolutionPanel />
 
               <div className="flex flex-wrap justify-center gap-3">
@@ -245,7 +258,6 @@ export function GameScreen() {
           </div>
         </div>
 
-        {/* Right: Chat */}
         <div className="w-full border-t border-border lg:w-96 lg:border-l lg:border-t-0">
           <div className="h-full p-4">
             <GameChat />
@@ -253,7 +265,6 @@ export function GameScreen() {
         </div>
       </div>
 
-      {/* Players bar */}
       <div className="border-t border-border px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
