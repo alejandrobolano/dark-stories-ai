@@ -202,7 +202,7 @@ function HowToPlayModal({ locale, onClose }: Readonly<{ locale: Locale; onClose:
           <WarningSection locale={locale} />
         </div>
       </div>
-    </div>
+    </button>
   )
 }
 

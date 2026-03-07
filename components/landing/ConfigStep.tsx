@@ -1,4 +1,5 @@
-import type { Category, Difficulty, Locale } from '@/lib/domain'
+import type { Category, Difficulty } from '@/lib/domain'
+import type { Locale } from '@/lib/i18n'
 import { t } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 

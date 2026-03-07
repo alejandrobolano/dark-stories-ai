@@ -17,8 +17,10 @@ const translations: Record<string, Record<Locale, string>> = {
   'landing.joinRoom': { en: 'Join Room', es: 'Unirse a Sala' },
   'landing.joinAsSpectator': { en: 'Join as Spectator', es: 'Unirse como Espectador' },
   'landing.joiningRoom': { en: 'Joining room', es: 'Uniendose a la sala' },
-
-  // Config panel
+  'landing.enterCode': { en: 'Enter Room Code', es: 'Ingresar Código de Sala' },
+  'landing.roomCodePlaceholder': { en: 'Room code (e.g. ABC123)', es: 'Código de sala (ej. ABC123)' },
+  'landing.invalidCode': { en: 'Enter a valid 6-character code', es: 'Ingresa un código válido de 6 caracteres' },
+  'howToPlay.button': { en: 'How to Play', es: 'Cómo Jugar' },
   'config.category': { en: 'Category', es: 'Categoria' },
   'config.difficulty': { en: 'Difficulty', es: 'Dificultad' },
   'config.timer': { en: 'Timer', es: 'Temporizador' },
@@ -28,8 +30,6 @@ const translations: Record<string, Record<Locale, string>> = {
     es: 'El rating ELO cambia segun el rendimiento',
   },
   'config.minutes': { en: 'min', es: 'min' },
-
-  // Categories
   'category.psychological': { en: 'Psychological', es: 'Psicologico' },
   'category.psychological.desc': {
     en: 'Mind games and psychological twists',
@@ -55,19 +55,16 @@ const translations: Record<string, Record<Locale, string>> = {
     en: 'Grounded real-world scenarios',
     es: 'Escenarios realistas del mundo real',
   },
-
-  // Difficulties
   'difficulty.easy': { en: 'Easy', es: 'Facil' },
   'difficulty.medium': { en: 'Medium', es: 'Medio' },
   'difficulty.hard': { en: 'Hard', es: 'Dificil' },
   'difficulty.nightmare': { en: 'Nightmare', es: 'Pesadilla' },
-
-  // Lobby
   'lobby.room': { en: 'Room', es: 'Sala' },
   'lobby.players': { en: 'Players', es: 'Jugadores' },
   'lobby.storyPreview': { en: 'Story Preview', es: 'Vista Previa de la Historia' },
   'lobby.generateStory': { en: 'Generate Story', es: 'Generar Historia' },
-  'lobby.generatingStory': { en: 'Summoning a dark story...', es: 'Invocando una historia oscura...' },
+  'lobby.generatingStory': { en: 'Generating Story', es: 'Generando Historia' },
+  'lobby.generateNewStory': { en: 'Generate New Story', es: 'Generar Nueva Historia' },
   'lobby.beginSession': { en: 'Begin Dark Session', es: 'Iniciar Sesion Oscura' },
   'lobby.leave': { en: 'Leave Room', es: 'Abandonar Sala' },
   'lobby.waitingHost': { en: 'Waiting for host to generate a story...', es: 'Esperando a que el anfitrion genere una historia...' },
@@ -80,8 +77,6 @@ const translations: Record<string, Record<Locale, string>> = {
   'lobby.spectator': { en: 'Spectator', es: 'Espectador' },
   'lobby.player': { en: 'Player', es: 'Jugador' },
   'lobby.connected': { en: 'Connected', es: 'Conectado' },
-
-  // Game screen
   'game.darkStory': { en: 'The Dark Story', es: 'La Historia Oscura' },
   'game.clues': { en: 'Clues', es: 'Pistas' },
   'game.revealClue': { en: 'Reveal Clue', es: 'Revelar Pista' },
@@ -102,13 +97,9 @@ const translations: Record<string, Record<Locale, string>> = {
   'game.hostRevealSolution': { en: 'View Solution (Host Only)', es: 'Ver Solución (Solo Host)' },
   'game.solution': { en: 'Solution', es: 'Solución' },
   'game.onlyYouSee': { en: 'Only you can see this', es: 'Solo tú puedes ver esto' },
-
-  // Host responses
   'host.yes': { en: 'Yes', es: 'Si' },
   'host.no': { en: 'No', es: 'No' },
   'host.irrelevant': { en: 'Irrelevant', es: 'Irrelevante' },
-
-  // Reveal screen
   'reveal.truthRevealed': { en: 'The Truth Revealed', es: 'La Verdad Revelada' },
   'reveal.solution': { en: 'SOLUTION', es: 'SOLUCION' },
   'reveal.theStory': { en: 'The Story', es: 'La Historia' },
@@ -116,8 +107,6 @@ const translations: Record<string, Record<Locale, string>> = {
   'reveal.scoreboard': { en: 'Scoreboard', es: 'Tabla de Puntuaciones' },
   'reveal.points': { en: 'pts', es: 'pts' },
   'reveal.playAgain': { en: 'Play Again', es: 'Jugar de Nuevo' },
-
-  // Sharing
   'share.title': { en: 'Join my Dark Stories game!', es: 'Unete a mi partida de Historias Oscuras!' },
   'share.text': {
     en: 'Join as a spectator in Dark Stories - AI Live!',
