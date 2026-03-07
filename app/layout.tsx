@@ -48,6 +48,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <script src="https://t.contentsquare.net/uxa/679f9a79b2967.js"></script>
+      </head>
       <body className={`${_inter.variable} ${_playfair.variable} font-sans antialiased overflow-x-hidden`}>
         {children}
         <Analytics />
